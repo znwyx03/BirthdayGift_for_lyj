@@ -1,0 +1,10 @@
+Place your legally obtained mp3 file in this folder using this name:
+
+- xue-serious-snow.mp3
+
+The music flow is now:
+
+- 第一页: Happy Birthday
+- 其他页面: 薛之谦 - 认真的雪
+
+If `xue-serious-snow.mp3` is missing, the site falls back to the demo music already in this repo.

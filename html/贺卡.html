@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>生日彩蛋 - 特别惊喜</title>
     <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
     <style>
@@ -12,10 +15,22 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --night-1: #0a101d;
+            --night-2: #17253a;
+            --night-3: #2a141b;
+            --gold: #f1c58d;
+            --paper: #f7efdf;
+            --ink: #5f5045;
+            --text-light: rgba(255, 247, 235, 0.92);
+        }
+
         body {
-            /* 修改背景色为暖色调，配合你的生日图片 */
-            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-            background: linear-gradient(135deg, #FFF0F5 0%, #FFE4E1 100%); /* 浅粉色背景 */
+            background:
+                radial-gradient(circle at 14% 18%, rgba(241, 197, 141, 0.14), transparent 24%),
+                radial-gradient(circle at 85% 20%, rgba(116, 162, 220, 0.16), transparent 22%),
+                linear-gradient(145deg, rgba(10, 16, 29, 0.56), rgba(23, 37, 58, 0.62) 48%, rgba(42, 20, 27, 0.68)),
+                url('../background_pic/微信图片_20260505210112.jpg');
             font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
             overflow: hidden;
             height: 100vh;
@@ -23,255 +38,305 @@
             align-items: center;
             justify-content: center;
             position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
-        /* --- 气球背景 (颜色调整为更柔和的暖色系) --- */
         .balloon {
             position: absolute;
-            width: 60px;
-            height: 80px;
-            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-            animation: float 6s ease-in-out infinite;
-            opacity: 0.6; /* 让气球淡一点，不要抢戏 */
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.9), rgba(255,255,255,0.08));
+            box-shadow: 0 0 22px rgba(241, 197, 141, 0.22);
+            animation: float 9s ease-in-out infinite;
+            opacity: 0.55;
+            filter: blur(0.3px);
         }
+
         .balloon::after {
             content: '';
             position: absolute;
-            bottom: -10px;
-            left: 50%;
-            width: 1px;
-            height: 40px;
-            background: #999;
-            transform: translateX(-50%);
+            inset: -12px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
-        /* 气球位置保持不变，颜色略作调整 */
-        .balloon:nth-child(1) { background: linear-gradient(45deg, #FF9A9E, #FECFEF); top: 10%; left: 5%; }
-        .balloon:nth-child(2) { background: linear-gradient(45deg, #a18cd1, #fbc2eb); top: 15%; left: 15%; animation-delay: -1s; }
-        .balloon:nth-child(3) { background: linear-gradient(45deg, #ffd1ff, #fad0c4); top: 20%; left: 85%; animation-delay: -2s; }
-        .balloon:nth-child(4) { background: linear-gradient(45deg, #ff9a9e, #fecfef); top: 30%; right: 10%; animation-delay: -3s; }
-        .balloon:nth-child(5) { background: linear-gradient(45deg, #a18cd1, #fbc2eb); bottom: 20%; left: 8%; animation-delay: -4s; }
-        .balloon:nth-child(6) { background: linear-gradient(45deg, #fad0c4, #ffd1ff); bottom: 25%; right: 5%; animation-delay: -5s; }
-        .balloon:nth-child(7) { background: linear-gradient(45deg, #ffecd2, #fcb69f); top: 5%; left: 70%; animation-delay: -1.5s; }
-        .balloon:nth-child(8) { background: linear-gradient(45deg, #ff9a9e, #fecfef); bottom: 10%; left: 70%; animation-delay: -2.5s; }
+
+        .balloon:nth-child(1) { top: 11%; left: 8%; }
+        .balloon:nth-child(2) { top: 19%; left: 18%; animation-delay: -1s; }
+        .balloon:nth-child(3) { top: 18%; left: 83%; animation-delay: -2s; }
+        .balloon:nth-child(4) { top: 31%; right: 11%; animation-delay: -3s; }
+        .balloon:nth-child(5) { bottom: 18%; left: 10%; animation-delay: -4s; }
+        .balloon:nth-child(6) { bottom: 25%; right: 8%; animation-delay: -5s; }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(2deg); }
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-18px) scale(1.06); }
         }
 
-        /* --- 核心卡片容器 (新设计) --- */
         .card-container {
             display: flex;
-            width: 900px; /* 卡片总宽度 */
-            max-width: 95%;
-            height: 600px; /* 卡片高度 */
-            background: #fff;
-            border-radius: 20px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            width: 1040px;
+            max-width: min(94vw, 1040px);
+            min-height: 640px;
+            background: rgba(6, 10, 18, 0.34);
+            border-radius: 30px;
+            box-shadow: 0 34px 80px rgba(0,0,0,0.3);
             z-index: 10;
-            overflow: hidden; /* 确保图片圆角 */
+            overflow: hidden;
             position: relative;
-            transition: transform 0.3s;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(18px);
         }
 
-        /* 左侧：图片区域 */
+        .card-container:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 38px 90px rgba(0,0,0,0.35);
+        }
+
         .card-left {
-            flex: 1.2; /* 左侧稍微宽一点 */
+            flex: 1.2;
             position: relative;
             overflow: hidden;
+            background: #111;
+        }
+
+        .card-left::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), transparent 20%),
+                linear-gradient(90deg, transparent 60%, rgba(7, 10, 18, 0.6) 100%);
         }
 
         .card-image {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* 保证图片填满且不变形 */
-            transition: transform 0.5s;
+            object-fit: cover;
+            transition: transform 0.8s ease;
         }
         
-        /* 鼠标悬停时图片轻微放大 */
         .card-container:hover .card-image {
-            transform: scale(1.05);
+            transform: scale(1.06);
         }
 
-        /* 右侧：信纸/文字区域 */
         .card-right {
-            flex: 1;
-            background-color: #FFFBF0; /* 暖米色信纸底色 */
-            padding: 40px;
+            flex: 0.98;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08)),
+                linear-gradient(180deg, #f7efdf, #f1e4cf);
+            padding: 52px 46px 42px;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             position: relative;
-            text-align: center;
-            border-left: 2px dashed #e0d0b0; /* 分割线，模拟撕纸效果 */
+            text-align: left;
+            color: var(--ink);
         }
 
-        /* 文字样式优化 */
+        .card-right::before {
+            content: 'Birthday Note';
+            position: absolute;
+            top: 26px;
+            left: 46px;
+            font-size: 11px;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: rgba(95, 80, 69, 0.55);
+        }
+
         .greeting-header {
-            font-family: 'Ma Shan Zheng', 'KaiTi', serif; /* 手写体 */
-            font-size: 2.5rem;
-            color: #d45d5d; /* 偏红的暖色 */
-            margin-bottom: 20px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            font-family: 'Ma Shan Zheng', 'KaiTi', serif;
+            font-size: clamp(2.4rem, 4vw, 3.35rem);
+            color: #8b5d45;
+            margin: 14px 0 22px;
+            text-shadow: 0 4px 10px rgba(255,255,255,0.26);
         }
 
         .greeting-content {
             font-family: 'KaiTi', 'SimKai', serif;
-            font-size: 1.2rem;
-            color: #665;
-            line-height: 2;
+            font-size: 1.14rem;
+            color: var(--ink);
+            line-height: 2.05;
             margin-bottom: 30px;
             width: 100%;
         }
 
-        /* 模拟信纸横线 */
         .paper-line {
-            border-bottom: 1px solid rgba(200, 180, 160, 0.3);
+            border-bottom: 1px solid rgba(139, 93, 69, 0.14);
             display: block;
-            margin-bottom: 15px;
-            padding-bottom: 2px;
+            margin-bottom: 14px;
+            padding-bottom: 4px;
         }
 
-        /* 礼物盒样式 (保持原有动画，调整位置) */
         .gift-box-wrapper {
             margin-top: auto;
             display: flex;
             flex-direction: column;
             align-items: center;
+            align-self: center;
+            padding-top: 10px;
         }
 
         .gift-box {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(45deg, #FF69B4, #FFB6C1);
+            width: 68px;
+            height: 68px;
+            background: linear-gradient(135deg, #d77f68, #efbb88);
             position: relative;
-            border-radius: 8px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border-radius: 14px;
+            box-shadow: 0 16px 28px rgba(106, 63, 40, 0.22);
             cursor: pointer;
-            animation: shake 3s infinite;
+            animation: shake 3.5s infinite;
         }
         
-        .gift-box:hover { transform: scale(1.1); }
+        .gift-box:hover { transform: scale(1.08); }
 
         .gift-box::before {
-            content: ''; position: absolute; top: -4px; left: 50%;
-            transform: translateX(-50%); width: 12px; height: 68px;
-            background: #FFD700; border-radius: 4px;
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 76px;
+            background: #f7e6b1;
+            border-radius: 5px;
         }
+
         .gift-box::after {
-            content: ''; position: absolute; top: 24px; left: -4px;
-            width: 68px; height: 12px;
-            background: #FFD700; border-radius: 4px;
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: -4px;
+            width: 76px;
+            height: 12px;
+            background: #f7e6b1;
+            border-radius: 5px;
         }
 
         @keyframes shake {
             0%, 100% { transform: rotate(0deg); }
-            10% { transform: rotate(-5deg); }
-            20% { transform: rotate(5deg); }
-            30% { transform: rotate(0deg); }
+            12% { transform: rotate(-4deg); }
+            24% { transform: rotate(4deg); }
+            36% { transform: rotate(0deg); }
         }
 
         .click-hint {
-            font-size: 0.9rem;
-            color: #FF69B4;
-            margin-top: 10px;
-            font-weight: bold;
+            font-size: 0.86rem;
+            color: #8b5d45;
+            margin-top: 14px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-weight: 700;
         }
 
-        /* --- 动画特效层 (保持原有逻辑) --- */
         .floating-images, .floating-particles, .fireworks {
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
-            z-index: 5; /* 在卡片下面，背景之上 */
+            z-index: 5;
         }
         
-        /* 烟花层要在最上面 */
         .fireworks { z-index: 20; }
 
-        /* --- 浮现图片样式 (修改版：飘落的明信片) --- */
         .floating-image {
             position: absolute;
-            width: 140px; /* 稍微调小一点，精致一些 */
-            height: auto; /* 高度自适应 */
-            max-height: 140px;
-            
-            /* 核心修改：拍立得风格 */
-            border: 6px solid #fff; /* 白色边框 */
-            border-bottom-width: 15px; /* 底部边框加厚，像拍立得 */
-            border-radius: 4px; /* 轻微圆角 */
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); /* 柔和阴影 */
+            width: 146px;
+            height: auto;
+            max-height: 150px;
+            border: 8px solid #fff;
+            border-bottom-width: 18px;
+            border-radius: 8px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
             background-color: #fff;
-            
             opacity: 0;
-            top: -200px; /* 初始位置在屏幕上方外面 */
-            
-            /* 动画：飘落 */
+            top: -200px;
             animation: fallDown linear forwards;
-            
             object-fit: cover;
-            z-index: 4; /* 放在卡片后面，背景气球前面，增加层次感 */
-            pointer-events: none; /* 让鼠标可以穿透图片点击后面的东西 */
+            z-index: 4;
+            pointer-events: none;
         }
 
-        /* 飘落动画关键帧 */
         @keyframes fallDown {
             0% {
                 opacity: 0;
                 transform: translateY(0) translateX(0) rotate(var(--start-rot));
             }
             10% {
-                opacity: 0.9; /* 出现 */
+                opacity: 0.94;
             }
             80% {
-                opacity: 0.9;
+                opacity: 0.94;
             }
             100% {
-                opacity: 0; /* 落地消失 */
-                /* 核心：向下移动到屏幕底部 (120vh)，同时横向轻微位移 */
+                opacity: 0;
                 transform: translateY(120vh) translateX(var(--end-x)) rotate(var(--end-rot));
             }
         }
 
         .particle {
-            position: absolute; width: 6px; height: 6px;
-            background: #FF69B4; border-radius: 50%;
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(241, 197, 141, 0.88);
+            border-radius: 50%;
+            box-shadow: 0 0 14px rgba(241, 197, 141, 0.3);
             animation: particle-float 8s linear infinite;
         }
+
         @keyframes particle-float {
             0% { transform: translateY(100vh); opacity: 1; }
             100% { transform: translateY(-100px); opacity: 0; }
         }
 
         .firework {
-            position: absolute; width: 6px; height: 6px;
+            position: absolute;
+            width: 6px;
+            height: 6px;
             background: radial-gradient(circle, #fff, transparent);
             border-radius: 50%;
             animation: explode 1.5s infinite;
         }
+
         @keyframes explode {
             0% { transform: scale(0); opacity: 1; }
             100% { transform: scale(25); opacity: 0; }
         }
 
-        /* --- 响应式适配 (手机端变为上下结构) --- */
         @media (max-width: 768px) {
             .card-container {
                 flex-direction: column;
-                height: 85vh;
-                width: 90%;
+                height: 88vh;
+                width: 92%;
             }
+
             .card-left {
                 flex: 1;
-                max-height: 40%;
+                max-height: 42%;
             }
+
             .card-right {
-                flex: 1.5;
-                padding: 20px;
+                flex: 1.3;
+                padding: 42px 24px 28px;
+                align-items: center;
+                text-align: center;
             }
-            .greeting-header { font-size: 2rem; }
-            .greeting-content { font-size: 1rem; }
+
+            .card-right::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .greeting-content {
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
@@ -286,83 +351,40 @@
     
     <div class="card-container">
         <div class="card-left">
-            <img src="生日贺卡.jpg" alt="生日快乐" class="card-image">
+            <img src="../background_pic/微信图片_20260505210121.jpg" alt="生日快乐" class="card-image">
         </div>
 
         <div class="card-right">
-            <h1 class="greeting-header">To: ❌❌</h1>
+            <h1 class="greeting-header">To: 卢胤君</h1>
             
             <div class="greeting-content">
-                <span class="paper-line">西安真的是一座很有活力的历史名城，</span>
-                <span class="paper-line">祝愿你与西安古城、与工大学府，</span>
-                <span class="paper-line">在不久的将来如期而遇！</span>
-                <span class="paper-line">愿西安的月和工大的灯，</span>
-                <span class="paper-line">都能照亮你下一段奔赴理想的旅程！</span>
+                <span class="paper-line">周董有一首歌叫《说走就走》我很喜欢，</span>
+                <span class="paper-line">那种说出发就出发的轻松和勇气是我所向往的。</span>
+                <span class="paper-line">也愿你在自己的节奏里，想走的时候就能走，</span>
+                <span class="paper-line">愿喜欢的风景、音乐和小幸运，</span>
+                <span class="paper-line">一直温温柔柔地陪着你。</span>
+                <span class="paper-line">生日快乐，学妹。</span>
                 <!--<span class="paper-line" style="margin-top: 20px;"><b>祝你生日快乐！</b></span>-->
             </div>
 
             <div class="gift-box-wrapper" onclick="goToEasterEgg()">
                 <div class="gift-box"></div>
-                <div class="click-hint">点击拆开礼物 ✨</div>
+                <div class="click-hint">点击拆开礼物</div>
             </div>
             
             </div>
     </div>
 
-    <audio id="backgroundMusic" loop autoplay>
-        <source src="../music/月球下的人.mp3" type="audio/mpeg">
-    </audio>
-
     <script>
-        // --- 保持原有的 JavaScript 逻辑完全不变 ---
         let imageAnimationStarted = false;
         let imageInterval;
-        let audioElement;
         let currentImageIndex = 0;
+        let isEasterTransitioning = false;
 
-        function initializeAudio() {
-            audioElement = document.getElementById('backgroundMusic');
-            const urlParams = new URLSearchParams(window.location.search);
-            const audioTime = urlParams.get('audioTime');
-
-            // 1. 设置播放进度
-            if (audioTime) {
-                audioElement.currentTime = parseFloat(audioTime);
-            } else {
-                // 如果没有URL参数，尝试读取缓存
-                const savedTime = sessionStorage.getItem('audioCurrentTime');
-                if (savedTime) {
-                    audioElement.currentTime = parseFloat(savedTime);
-                }
+        function postBirthdayMessage(type, payload) {
+            if (window.parent) {
+                window.parent.postMessage(Object.assign({ type: type }, payload || {}), '*');
             }
-
-            // 2. 【核心】尝试暴力自动播放
-            // 我们不等待点击，直接请求播放
-            var playPromise = audioElement.play();
-
-            if (playPromise !== undefined) {
-                playPromise.catch(error => {
-                    console.log('浏览器拦截了自动播放，需要用户交互:', error);
-                    // 3. 【补救措施】
-                    // 如果浏览器真的不让播（比如在微信里），我们没办法强行突破。
-                    // 这里添加一个全屏隐形监听：用户只要碰一下屏幕任何地方（不仅仅是礼物盒），音乐立马响
-                    document.addEventListener('click', function resumePlay() {
-                        audioElement.play();
-                        document.removeEventListener('click', resumePlay);
-                    }, { once: true });
-                    document.addEventListener('touchstart', function resumePlay() {
-                        audioElement.play();
-                        document.removeEventListener('touchstart', resumePlay);
-                    }, { once: true });
-                });
-            }
-
-            // 4. 继续记录时间，为后续可能的刷新做准备
-            setInterval(() => {
-                if (audioElement && !audioElement.paused) {
-                    sessionStorage.setItem('audioCurrentTime', audioElement.currentTime);
-                }
-            }, 1000);
         }
 
         function createFloatingImages() {
@@ -438,10 +460,14 @@
                 particle.className = 'particle';
                 particle.style.left = Math.random() * 100 + '%';
                 particle.style.animationDuration = (Math.random() * 3 + 5) + 's';
-                particle.style.background = `hsl(${Math.random() * 60 + 330}, 70%, 70%)`; // 调整粒子颜色为粉/紫色
+                particle.style.background = `hsl(${Math.random() * 35 + 28}, 80%, 78%)`;
+                particle.style.width = `${Math.random() * 7 + 4}px`;
+                particle.style.height = particle.style.width;
+                particle.style.filter = 'blur(0.4px)';
+                particle.style.boxShadow = '0 0 12px rgba(244, 210, 166, 0.35)';
                 particlesContainer.appendChild(particle);
                 setTimeout(() => { particle.remove(); }, 8000);
-            }, 300);
+            }, 180);
         }
 
         function createFireworks() {
@@ -460,48 +486,12 @@
         }
 
         function goToEasterEgg() {
-            // 1. 立即启动视觉特效 (保持不变)
-            createFireworks();
-            setTimeout(() => { createFloatingImages(); }, 1000);
-            
-            // --- 时间配置 ---
-            const totalWaitTime = 25000; // 总等待时间：25000毫秒 (25秒)
-            const fadeDuration = 1000;   // 淡出持续时间：1000毫秒 (1秒)
-            // 计算何时开始淡出：总时间 - 淡出时间 (25000 - 1000 = 24000)
-            const fadeStartTime = totalWaitTime - fadeDuration; 
+            if (isEasterTransitioning) return;
+            isEasterTransitioning = true;
 
-            // 2. 【核心修改】设置定时器，在最后1秒才开始淡出音乐
-            setTimeout(() => {
-                fadeOutAudio(fadeDuration); 
-            }, fadeStartTime);
-
-            // 3. 页面跳转 (时间到了就跳)
-            setTimeout(() => {
-                if (imageInterval) clearInterval(imageInterval);
-                window.location.href = '../html/彩蛋原版.html'; 
-            }, totalWaitTime); 
-        }
-
-        // 【新增】音乐淡出专用函数
-        function fadeOutAudio(duration) {
-            // 使用你代码里定义的全局变量 audioElement
-            if (!audioElement || audioElement.paused) return;
-
-            var currentVolume = audioElement.volume; // 获取当前音量
-            var interval = 50; // 每50毫秒调整一次
-            var step = currentVolume / (duration / interval); // 计算每一步减多少音量
-
-            var fadeTimer = setInterval(function() {
-                if (audioElement.volume > 0.05) { // 如果音量还大于 0.05
-                    // 防止计算误差导致音量小于0报错
-                    audioElement.volume = Math.max(0, audioElement.volume - step);
-                } else {
-                    // 音量已经很小了，直接静音并清除定时器
-                    audioElement.volume = 0;
-                    audioElement.pause();
-                    clearInterval(fadeTimer);
-                }
-            }, interval);
+            if (imageInterval) clearInterval(imageInterval);
+            postBirthdayMessage('birthday:setScene', { scene: 'easter' });
+            window.location.href = '../html/彩蛋原版.html?v=' + Date.now();
         }
 
         function playBirthdaySong() {
@@ -527,7 +517,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            initializeAudio();
+            postBirthdayMessage('birthday:setScene', { scene: 'card' });
             createParticles();
             document.addEventListener('click', function(e) {
                 if (e.target.closest('.card-container')) return; // 点击卡片不触发随机烟花，避免干扰
@@ -540,21 +530,6 @@
                 document.getElementById('fireworks').appendChild(firework);
                 setTimeout(() => { firework.remove(); }, 1500);
             });
-            
-            document.addEventListener('visibilitychange', function() {
-                if (document.hidden) {
-                    if (audioElement && !audioElement.paused) sessionStorage.setItem('audioCurrentTime', audioElement.currentTime);
-                } else {
-                    if (audioElement) {
-                        const savedTime = sessionStorage.getItem('audioCurrentTime');
-                        if (savedTime) audioElement.currentTime = parseFloat(savedTime);
-                        audioElement.play().catch(e => console.log(e));
-                    }
-                }
-            });
-        });
-        window.addEventListener('beforeunload', function() {
-            if (audioElement && !audioElement.paused) sessionStorage.setItem('audioCurrentTime', audioElement.currentTime);
         });
     </script>
 </body>

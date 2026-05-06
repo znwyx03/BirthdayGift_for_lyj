@@ -25,8 +25,10 @@
       /* 渐变背景保底 */
       background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
       
-      /* 您原本的图片设置 (请确保图片在同一目录下) */
-      background-image: url('星空.jpg');
+      /* 统一到风景图序列 */
+      background-image:
+        linear-gradient(rgba(7, 12, 24, 0.24), rgba(7, 12, 24, 0.48)),
+        url('../background_pic/维多利亚港.jpg');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -104,16 +106,16 @@
   <canvas id="c2"></canvas>
   <canvas id="c3"></canvas>
   
-  <div class="bottom-text">小同志，不要着急，再耐心等待一会儿</div>
-  <button class="continue-button" id="continueBtn">继续旅程 ✨</button>
+  <div class="bottom-text">再等一会儿，烟火正在认真替我渲染夜空！</div>
+  <button class="continue-button" id="continueBtn">后面有彩蛋！可配合耳机食用~</button>
 
   <script>
     const CONFIG = {
-      particleCount: 270,  // 烟花粒子数
+      particleCount: 220,  // 烟花粒子数
       fidelity: 3,        // 像素精度
       fontSize: 220,      // 字号
-      text: '❌❌，生日快乐' ,// 文字内容
-      fontFamily: '"HanYiShangWei", "YuWei", "KaiTi", "Comic Sans MS", cursive, sans-serif'
+      text: '生日快乐~' ,// 文字内容
+      fontFamily: '"SimSun", "Songti SC", "STSong", serif'
     };
 
     const c1 = document.getElementById('c1');
@@ -365,7 +367,7 @@
     }
 
     // --- 5. 动画循环 ---
-    const meteors = Array.from({length: 12}, () => new Meteor());
+    const meteors = Array.from({length: 18}, () => new Meteor());
     let rockets = [];
     let shards = [];
     let tick = 0;
@@ -387,7 +389,7 @@
       meteors.forEach(m => { m.update(); m.draw(); });
 
       // 绘制火箭
-      if (tick % 40 === 0 && targets.length > 0) {
+      if (tick % 28 === 0 && targets.length > 0) {
         rockets.push(new Rocket());
       }
       
@@ -454,12 +456,19 @@
       document.body.style.opacity = '0';
       
       setTimeout(() => {
+        if (window.parent) {
+          window.parent.postMessage({ type: 'birthday:pauseBgm' }, '*');
+        }
         // 这里修改为您要跳转的文件名，例如 '结尾.html'
         window.location.href = '结尾.html'; 
       }, 1000);
     });
 
   </script>
-  <audio src="../music/一程山路.mp3" autoplay loop></audio>
+  <script>
+    if (window.parent) {
+      window.parent.postMessage({ type: 'birthday:setScene', scene: 'easter' }, '*');
+    }
+  </script>
 </body>
 </html>

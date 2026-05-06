@@ -1,81 +1,392 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <title>Happy Birthday</title>
-  <link rel="stylesheet" href="../css/normalizel.css">
-  <link rel="stylesheet" href="../css/stylel.css" media="screen" type="text/css" />
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>学妹生日快乐</title>
   <style>
-    /* 1. 定义自定义字体 */
     @font-face {
-        font-family: 'YuWeiFont';
-        src: url('../字体/禹卫书法行书简体.ttf');
-    }
-    
-    /* 2. 强制预加载字体 */
-    #font-preload {
-        font-family: 'YuWeiFont';
-        position: absolute;
-        opacity: 0;
-        pointer-events: none;
+      font-family: "HanYiShangWei";
+      src: url("../字体/汉仪尚巍手书W.ttf") format("truetype");
+      font-display: swap;
     }
 
-    /* 3. 核心背景修复 */
+    @font-face {
+      font-family: "YuWei";
+      src: url("../字体/禹卫书法行书简体.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      --text-main: #f7f1e7;
+      --text-soft: rgba(247, 241, 231, 0.76);
+      --frame-shadow: 0 26px 56px rgba(0, 0, 0, 0.26);
+      --frame-border: rgba(255, 255, 255, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
     body {
-        background-image: linear-gradient(rgba(10, 20, 40, 0.6), rgba(10, 20, 40, 0.6)), url('../img/雪树林.jpg') !important;
-        
-        /* 强制背景设置生效 */
-        background-size: cover !important;
-        background-position: center center !important;
-        background-repeat: no-repeat !important;
-        background-attachment: fixed !important;
-        
-        /* 强制背景色为透明，防止颜色遮挡图片 */
-        background-color: transparent !important; 
-        
-        margin: 0;
-        padding: 0;
-        overflow: hidden;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
     }
 
-    /* 4. 防止画布本身带有背景色 */
-    .canvas {
-        background: transparent !important;
+    body {
+      position: relative;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background:
+        linear-gradient(rgba(7, 12, 24, 0.16), rgba(7, 12, 24, 0.34)),
+        url("../background_pic/微信图片_20260505210109.jpg") center center / cover no-repeat;
+      color: var(--text-main);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 214, 168, 0.12), transparent 24%),
+        radial-gradient(circle at 82% 20%, rgba(124, 164, 224, 0.14), transparent 26%),
+        linear-gradient(180deg, rgba(5, 8, 18, 0.1), rgba(5, 8, 18, 0.46));
+      pointer-events: none;
+    }
+
+    .scene-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      isolation: isolate;
+    }
+
+    .title-block {
+      position: absolute;
+      left: 50%;
+      top: 12vh;
+      transform: translateX(-50%);
+      z-index: 5;
+      text-align: center;
+      width: min(86vw, 820px);
+      opacity: 0;
+      animation: titleReveal 1.6s ease forwards;
+    }
+
+    .title-mark {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 12px;
+      letter-spacing: 0.36em;
+      color: var(--text-soft);
+    }
+
+    .title-main {
+      margin: 0;
+      font-family: "KaiTi", "STKaiti", "HanYiShangWei", serif;
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: #fbf5eb;
+      text-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.22),
+        0 10px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .title-sub {
+      margin-top: 16px;
+      font-size: 0.98rem;
+      letter-spacing: 0.16em;
+      color: rgba(247, 241, 231, 0.7);
+    }
+
+    .memory-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+    }
+
+    .memory-frame {
+      position: absolute;
+      width: min(24vw, 280px);
+      aspect-ratio: 3 / 4;
+      padding: 12px 12px 18px;
+      background: rgba(255, 250, 244, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--frame-shadow);
+      opacity: 0;
+      transform: translateY(30px) scale(0.96) rotate(var(--angle));
+      transition:
+        opacity 1.25s ease,
+        transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .memory-frame.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(var(--angle));
+    }
+
+    .memory-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.98) contrast(1.02);
+    }
+
+    .memory-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 20%);
+      pointer-events: none;
+    }
+
+    .memory-frame--1 {
+      left: 8%;
+      top: 28%;
+      --angle: -8deg;
+    }
+
+    .memory-frame--2 {
+      left: 24%;
+      top: 44%;
+      width: min(22vw, 250px);
+      aspect-ratio: 4 / 3;
+      --angle: 7deg;
+    }
+
+    .memory-frame--3 {
+      right: 12%;
+      top: 24%;
+      width: min(22vw, 250px);
+      aspect-ratio: 4 / 3;
+      --angle: 9deg;
+    }
+
+    .memory-frame--4 {
+      right: 22%;
+      bottom: 12%;
+      --angle: -6deg;
+    }
+
+    .memory-frame--5 {
+      left: 39%;
+      bottom: 8%;
+      width: min(20vw, 220px);
+      aspect-ratio: 4 / 5;
+      --angle: 4deg;
+    }
+
+    .scene-glow {
+      position: absolute;
+      inset: auto auto 6vh 50%;
+      width: min(72vw, 820px);
+      height: 180px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(255, 220, 181, 0.12), transparent 68%);
+      filter: blur(12px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes titleReveal {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .title-block {
+        top: 10vh;
+      }
+
+      .title-sub {
+        font-size: 0.9rem;
+        letter-spacing: 0.12em;
+      }
+
+      .memory-frame {
+        width: min(34vw, 220px);
+        padding: 10px 10px 14px;
+      }
+
+      .memory-frame--1 {
+        left: 6%;
+        top: 30%;
+      }
+
+      .memory-frame--2 {
+        left: 13%;
+        top: 55%;
+        width: min(36vw, 220px);
+      }
+
+      .memory-frame--3 {
+        right: 8%;
+        top: 28%;
+        width: min(34vw, 220px);
+      }
+
+      .memory-frame--4 {
+        right: 7%;
+        bottom: 11%;
+      }
+
+      .memory-frame--5 {
+        left: 37%;
+        bottom: 5%;
+        width: min(30vw, 180px);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-block {
+        top: 9vh;
+        width: 90vw;
+      }
+
+      .title-mark {
+        margin-bottom: 10px;
+        letter-spacing: 0.26em;
+      }
+
+      .title-main {
+        font-size: clamp(2.2rem, 10vw, 3.4rem);
+        line-height: 1.22;
+      }
+
+      .title-sub {
+        margin-top: 12px;
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+      }
+
+      .memory-frame {
+        width: 34vw;
+        padding: 8px 8px 12px;
+      }
+
+      .memory-frame--1 {
+        left: 4%;
+        top: 35%;
+      }
+
+      .memory-frame--2 {
+        left: 10%;
+        top: 60%;
+        width: 38vw;
+      }
+
+      .memory-frame--3 {
+        right: 4%;
+        top: 34%;
+        width: 36vw;
+      }
+
+      .memory-frame--4 {
+        right: 6%;
+        bottom: 10%;
+      }
+
+      .memory-frame--5 {
+        left: 34%;
+        bottom: 3.5%;
+        width: 31vw;
+      }
     }
   </style>
-
+</head>
 <body>
-<canvas class="canvas"></canvas>
-<div id="font-preload">载入字体中...</div>
-<div class="help">?</div> 
-
-<div class="ui">
-  <input class="ui-input" type="text" />
-  <span class="ui-return">↵</span>
-</div>
-
-<div class="overlay">
-  <div class="tabs">
-    <div class="tabs-labels"><span class="tabs-label">M</span><span class="tabs-label">E</span><span class="tabs-label">X</span></div>
-
-    <div class="tabs-panels">
-      <ul class="tabs-panel commands">
-        <li class="commands-item"><span class="commands-item-title">Text</span><span class="commands-item-info" data-demo="Hello :)">Type anything</span><span class="commands-item-action">Demo</span></li>
-        <li class="commands-item"><span class="commands-item-title">Countdown</span><span class="commands-item-info" data-demo="#countdown 10">#countdown<span class="commands-item-mode">number</span></span><span class="commands-item-action">Demo</span></li>
-        <li class="commands-item"><span class="commands-item-title">Time</span><span class="commands-item-info" data-demo="#time">#time</span><span class="commands-item-action">Demo</span></li>
-        <li class="commands-item"><span class="commands-item-title">Rectangle</span><span class="commands-item-info" data-demo="#rectangle 30x15">#rectangle<span class="commands-item-mode">width x height</span></span><span class="commands-item-action">Demo</span></li>
-        <li class="commands-item"><span class="commands-item-title">Circle</span><span class="commands-item-info" data-demo="#circle 25">#circle<span class="commands-item-mode">diameter</span></span><span class="commands-item-action">Demo</span></li>
-
-        <li class="commands-item commands-item--gap"><span class="commands-item-title">Animate</span><span class="commands-item-info" data-demo="The time is|#time|#countdown 3|#icon thumbs-up"><span class="commands-item-mode">command1</span>&nbsp;|<span class="commands-item-mode">command2</span></span><span class="commands-item-action">Demo</span></li>
-      </ul>
+  <div class="scene-shell">
+    <div class="title-block">
+      <span class="title-mark">BIRTHDAY MOMENT</span>
+      <h1 class="title-main">学妹生日快乐！</h1>
+      <div class="title-sub">愿这一页夜色，替你慢慢亮起来。</div>
     </div>
+
+    <div class="memory-stage" id="memoryStage">
+      <figure class="memory-frame memory-frame--1">
+        <img src="../background_pic/夜景/微信图片_20260506103905.jpg?v=1" alt="夜景照片 1" loading="eager">
+      </figure>
+      <figure class="memory-frame memory-frame--2">
+        <img src="../background_pic/夜景/微信图片_20260506103909.jpg?v=1" alt="夜景照片 2" loading="eager">
+      </figure>
+      <figure class="memory-frame memory-frame--3">
+        <img src="../background_pic/夜景/微信图片_20260506103912.jpg?v=1" alt="夜景照片 3" loading="eager">
+      </figure>
+      <figure class="memory-frame memory-frame--4">
+        <img src="../background_pic/夜景/微信图片_20260506103915.jpg?v=1" alt="夜景照片 4" loading="eager">
+      </figure>
+      <figure class="memory-frame memory-frame--5">
+        <img src="../background_pic/夜景/微信图片_20260506103918.jpg?v=1" alt="夜景照片 5" loading="eager">
+      </figure>
+    </div>
+
+    <div class="scene-glow"></div>
   </div>
-</div>
 
-  <script src="../js/indexl.js"></script>
-  <audio src="../music/happy birthday.mp3" autoplay="autoplay" loop="loop"></audio>
+  <script>
+    (function () {
+      var frames = Array.prototype.slice.call(document.querySelectorAll('.memory-frame'));
+      var images = Array.prototype.slice.call(document.querySelectorAll('.memory-frame img'));
+      var revealGap = 1500;
+      var holdAfterLast = 2200;
+      var nextSceneDelay = frames.length * revealGap + holdAfterLast;
+      var loadedCount = 0;
+      var revealStarted = false;
+
+      function beginReveal() {
+        if (revealStarted) return;
+        revealStarted = true;
+
+        frames.forEach(function (frame, index) {
+          window.setTimeout(function () {
+            frame.classList.add('is-visible');
+          }, 700 + index * revealGap);
+        });
+
+        window.setTimeout(function () {
+          window.location.href = '../html/生日蛋糕.html?v=' + Date.now();
+        }, nextSceneDelay);
+      }
+
+      if (window.parent) {
+        window.parent.postMessage({ type: 'birthday:setScene', scene: 'particle' }, '*');
+      }
+
+      images.forEach(function (image) {
+        function markLoaded() {
+          loadedCount += 1;
+          if (loadedCount >= images.length) {
+            beginReveal();
+          }
+        }
+
+        if (image.complete) {
+          markLoaded();
+        } else {
+          image.addEventListener('load', markLoaded, { once: true });
+          image.addEventListener('error', markLoaded, { once: true });
+        }
+      });
+
+      window.setTimeout(beginReveal, 1400);
+    }());
+  </script>
 </body>
-
 </html>

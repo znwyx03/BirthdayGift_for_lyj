@@ -182,7 +182,7 @@
 
   <div class="journey-button-container">
   <a href="信封.html" class="journey-link">
-    🌟继续旅程🌟
+    拆开信笺
   </a>
   </div>
 
@@ -202,84 +202,38 @@
 
   <script>
   window.addEventListener('DOMContentLoaded', function() {
-      var audio = document.getElementById('bgm');
-      
-      // --- 1. 原有的：获取时间和自动播放逻辑 (保持不变) ---
-      var urlParams = new URLSearchParams(window.location.search);
-      var time = urlParams.get('audioTime');
-      
-      if (time) {
-          audio.currentTime = parseFloat(time);
-      }
-      
-      var playPromise = audio.play();
-      if (playPromise !== undefined) {
-          playPromise.then(_ => {
-              console.log("Audio auto-played successfully");
-          }).catch(error => {
-              console.log("Auto-play prevented:", error);
-              document.body.addEventListener('click', function() {
-                  audio.play();
-              }, { once: true });
-          });
+      if (window.parent) {
+          window.parent.postMessage({ type: 'birthday:setScene', scene: 'cake' }, '*');
       }
 
-      // --- 2. 新增：点击按钮时的音乐淡出 + 跳转逻辑 ---
       var journeyLink = document.querySelector('.journey-link');
+      var journeyButtonContainer = document.querySelector('.journey-button-container');
+
+      setTimeout(function() {
+          if (journeyButtonContainer) {
+              journeyButtonContainer.classList.add('is-visible');
+          }
+      }, 10200);
       
       if (journeyLink) {
           journeyLink.addEventListener('click', function(e) {
-              // (A) 阻止默认的立即跳转
               e.preventDefault();
-              
-              // 获取目标网址
               var targetUrl = this.href;
-              
-              // (B) 视觉反馈：点击后让按钮变暗或不可点击，防止重复点击
+
               this.style.pointerEvents = 'none'; 
               this.style.opacity = '0.7';
 
-              // (C) 检查音乐状态
-              if (audio && !audio.paused && audio.volume > 0) {
-                  // --- 淡出设置 ---
-                  var fadeDuration = 2500; // 总耗时：2500毫秒 (2.5秒)
-                  var intervalTime = 50;   // 执行间隔：50毫秒
-                  var steps = fadeDuration / intervalTime; 
-                  var volumeStep = audio.volume / steps; // 每次减少的音量
-
-                  // --- 启动定时器 ---
-                  var fadeTimer = setInterval(function() {
-                      // 只要音量还大于一点点 (0.05是容错阈值)
-                      if (audio.volume > 0.05) {
-                          try {
-                              // Math.max 确保不会减成负数报错
-                              audio.volume = Math.max(0, audio.volume - volumeStep);
-                          } catch (err) {
-                              audio.volume = 0;
-                          }
-                      } else {
-                          // --- 结束淡出，执行跳转 ---
-                          clearInterval(fadeTimer);
-                          audio.volume = 0;
-                          audio.pause();
-                          
-                          // 如果你想把当前播放时间传给下一个页面（就像之前那样），可以用下面这行：
-                          // window.location.href = targetUrl + "?audioTime=" + audio.currentTime;
-                          
-                          // 如果不需要续播，直接跳转：
-                          window.location.href = targetUrl;
-                      }
-                  }, intervalTime);
-              } else {
-                  // (D) 如果音乐没在播放，直接跳转，不等待
-                  window.location.href = targetUrl;
+              if (window.parent) {
+                  window.parent.postMessage({ type: 'birthday:setScene', scene: 'cake' }, '*');
               }
+
+              setTimeout(function() {
+                  window.location.href = targetUrl;
+              }, 220);
           });
       }
   });
 </script>
-
-  <audio id= "bgm" src="../music/happy birthday.mp3"  loop="loop"></audio>
 </body>
 
 </html>

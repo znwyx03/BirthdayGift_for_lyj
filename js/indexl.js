@@ -20,8 +20,7 @@ var S = {
     if (i !== -1) {
       S.UI.simulate(decodeURI(action).substring(i + 3));
     } else {
-      // 【修改】去掉原本末尾的 "||" ，这样播完倒计时就会立刻准备跳转
-      S.UI.simulate('Hi ❌❌|小朋友|祝你生日快乐|happy birthday！|声音请打开哟！|全屏效果更好|#countdown 3');
+      S.UI.simulate('学妹生日快乐！');
     }
 
     S.Drawing.loop(function () {
@@ -29,16 +28,8 @@ var S = {
       S.Shape.render();
       //console.log(m);
       //此处修改进入蛋糕阶段的时间
-      if(m==720){
-      // 1. 获取当前页面播放的音频元素
-      // 注意：index1.html里audio标签没有ID，建议去加一个，或者用querySelector获取第一个audio
-      var audio = document.querySelector('audio'); 
-      var time = 0;
-      if(audio){
-          time = audio.currentTime; // 获取当前播放秒数
-        }
-      // 2. 带着时间参数跳转
-      window.location.href = "../html/生日蛋糕.html?audioTime=" + time;
+      if(m==600){
+      window.location.href = "../html/生日蛋糕.html";
       }
     });
 
@@ -49,7 +40,9 @@ var S = {
 S.Drawing = (function () {
   var canvas,
       context,
-      renderFn
+      renderFn,
+      viewport = { w: 0, h: 0 },
+      devicePixelRatio = window.devicePixelRatio || 1,
       requestFrame = window.requestAnimationFrame       ||
                     window.webkitRequestAnimationFrame ||
                     window.mozRequestAnimationFrame    ||
@@ -78,16 +71,23 @@ S.Drawing = (function () {
     },
 
     adjustCanvas: function () {
-      canvas.width = window.innerWidth-20;
-      canvas.height = window.innerHeight-20;
+      viewport.w = window.innerWidth;
+      viewport.h = window.innerHeight;
+      devicePixelRatio = window.devicePixelRatio || 1;
+
+      canvas.style.width = viewport.w + 'px';
+      canvas.style.height = viewport.h + 'px';
+      canvas.width = Math.floor(viewport.w * devicePixelRatio);
+      canvas.height = Math.floor(viewport.h * devicePixelRatio);
+      context.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
     },
 
     clearFrame: function () {
-      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.clearRect(0, 0, viewport.w, viewport.h);
     },
 
     getArea: function () {
-      return { w: canvas.width, h: canvas.height };
+      return { w: viewport.w, h: viewport.h };
     },
 
     drawCircle: function (p, c) {
@@ -95,7 +95,7 @@ S.Drawing = (function () {
       
       // 【新增】添加发光效果
       // 注意：这会稍微增加浏览器负担，如果卡顿可以把 blur 值调小或去掉
-      context.shadowBlur = 8; 
+      context.shadowBlur = 0; 
       context.shadowColor = c.render(); 
       
       context.beginPath();
@@ -403,12 +403,11 @@ S.Dot = function (x, y) {
 
   // 【修改】定义"冰雪奇缘"冷色调配色盘 (RGB格式)
   var palette = [
-      {r: 255, g: 255, b: 255}, // 纯白 (White) - 核心颜色，像雪花一样亮
-      {r: 224, g: 255, b: 255}, // 淡青色 (LightCyan) - 透亮的冰晶感
-      {r: 135, g: 206, b: 250}, // 淡天蓝 (LightSkyBlue) - 增加冷色层次
-      {r: 176, g: 196, b: 222}, // 钢蓝 (LightSteelBlue) - 稍微灰一点的蓝，很有质感
-      {r: 240, g: 248, b: 255}, // 爱丽丝蓝 (AliceBlue) - 极淡的蓝
-      {r: 192, g: 192, b: 192}  // 银色 (Silver) - 增加一点金属光泽
+      {r: 255, g: 248, b: 236},
+      {r: 255, g: 241, b: 214},
+      {r: 250, g: 228, b: 186},
+      {r: 244, g: 220, b: 176},
+      {r: 255, g: 252, b: 246}
   ];
 
   // 随机选取一种颜色
@@ -518,8 +517,8 @@ S.ShapeBuilder = (function () {
   var gap = 5,
       shapeCanvas = document.createElement('canvas'),
       shapeContext = shapeCanvas.getContext('2d'),
-      fontSize = 500,
-      fontFamily = "'YuWeiFont', sans-serif";
+      fontSize = 380,
+      fontFamily = '"STSong", "Songti SC", "SimSun", serif';
 
   function fit() {
     shapeCanvas.width = Math.floor(window.innerWidth / gap) * gap;
@@ -566,8 +565,7 @@ S.ShapeBuilder = (function () {
   }
 
   function setFontSize(s) {
-    //shapeContext.font = 'bold ' + s + 'px ' + fontFamily;
-    shapeContext.font = s + 'px ' + fontFamily;
+    shapeContext.font = '700 ' + s + 'px ' + fontFamily;
   }
 
   function isNumber(n) {
@@ -616,8 +614,8 @@ S.ShapeBuilder = (function () {
 
       setFontSize(fontSize);
       s = Math.min(fontSize,
-                  (shapeCanvas.width / shapeContext.measureText(l).width) * 0.8 * fontSize, 
-                  (shapeCanvas.height / fontSize) * (isNumber(l) ? 1 : 0.45) * fontSize);
+                  (shapeCanvas.width / shapeContext.measureText(l).width) * 0.5 * fontSize, 
+                  (shapeCanvas.height / fontSize) * (isNumber(l) ? 1 : 0.34) * fontSize);
       setFontSize(s);
 
       shapeContext.clearRect(0, 0, shapeCanvas.width, shapeCanvas.height);
@@ -715,7 +713,7 @@ S.Shape = (function () {
           x: n.dots[i].x + cx,
           y: n.dots[i].y + cy,
           a: 1,
-          z: 5,
+          z: 4.2,
           h: 0
         }));
 

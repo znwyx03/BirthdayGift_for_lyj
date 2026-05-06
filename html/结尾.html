@@ -22,7 +22,7 @@
       /* 1. 先设置一个保底的渐变色 (放在图片前面，这样如果图片透明或没加载，它会在下面) */
       background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
 
-      background-image: url('月亮.jpg'); /* 请确保图片在同一目录下 */
+      background-image: linear-gradient(rgba(7, 12, 24, 0.28), rgba(7, 12, 24, 0.5)), url('../background_pic/微信图片_20260505210100.jpg');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -71,26 +71,11 @@
       }
     }
 
-    /* 3. 标题修改：白色发光字体 */
-    h1 {
-      text-align: center;
-      margin-bottom: 30px;
-      font-size: 32px;
-      letter-spacing: 2px;
-      color: #fff;
-      /* 移除原来的背景裁剪，改为文字阴影 */
-      background: none;
-      -webkit-text-fill-color: initial;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(100, 200, 255, 0.4);
-    }
-
     .video-wrapper {
       position: relative;
       width: 100%;
       border-radius: 15px;
-      /*overflow: hidden;*/
       background: #000;
-      /* 给视频加一圈淡淡的光晕 */
       box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
     }
 
@@ -101,29 +86,6 @@
       outline: none;
     }
 
-    /* 4. 文字修改：改为亮色 */
-    .message {
-      text-align: center;
-      margin-top: 35px;
-      color: rgba(255, 255, 255, 0.9); /* 亮白色 */
-      font-size: 18px;
-      line-height: 1.8;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-    }
-    
-    .message p {
-        margin-bottom: 10px;
-    }
-
-    .controls-info {
-      text-align: center;
-      margin-top: 15px;
-      color: rgba(255, 255, 255, 0.5); /* 灰色说明文字 */
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
-
-    /* 装饰性背景光点（可选，增加氛围） */
     .glow-bg {
         position: fixed;
         width: 600px;
@@ -141,12 +103,6 @@
         .container {
             padding: 20px;
         }
-        h1 {
-            font-size: 24px;
-        }
-        .message {
-            font-size: 16px;
-        }
     }
   </style>
 </head>
@@ -154,8 +110,6 @@
   <div class="glow-bg"></div>
 
   <div class="container">
-    <h1>✨ 特别的祝福送给特别的你 ✨</h1>
-    
     <div class="video-wrapper">
       <video 
       id="birthdayVideo"
@@ -167,16 +121,6 @@
       <source src="../video/结尾视频.mp4" type="video/mp4">
       您的浏览器不支持视频播放。
       </video>
-    </div>
-
-    <div class="controls-info">
-      💡 建议佩戴耳机观看以获得最佳体验
-    </div>
-
-    <div class="message">
-      <p>亲爱的朋友，不忙的话，还请你耐心看完这个视频哟！</p>
-      <p>愿你的每一天都充满惊喜与快乐、都洋溢着幸福与欢笑 🎂</p>
-      <p>每一段代码都有终止符，但你的故事是持续热更新的动态脚本！</p>
     </div>
   </div>
 
@@ -202,6 +146,10 @@
   <script>
     const video = document.getElementById('birthdayVideo');
     const container = document.querySelector('.container');
+
+    if (window.parent) {
+        window.parent.postMessage({ type: 'birthday:pauseBgm' }, '*');
+    }
 
     // 1. 页面加载后触发入场动画
     window.onload = function() {

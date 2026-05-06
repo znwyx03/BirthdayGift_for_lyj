@@ -14,14 +14,18 @@
 <body>
     <div class="card">
         <div class="text content envelope-msg">
-            Best wishes
+            请收信
         </div>
         <div class="heart content"></div>
-        <div class="click-hint">点击开启 ✨</div>
+        <div class="click-hint">轻点封蜡</div>
     </div>
 
     <div id="box"></div>
-    <audio id="bgm" src="../music/生日歌纯钢琴.mp3" autoplay="autoplay" loop="loop"></audio>
+    <script>
+        if (window.parent) {
+            window.parent.postMessage({ type: 'birthday:setScene', scene: 'letter' }, '*');
+        }
+    </script>
     <script src="../js/信封.js"></script>
 </body>
 
